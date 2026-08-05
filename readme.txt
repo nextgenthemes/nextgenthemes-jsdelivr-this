@@ -13,6 +13,10 @@ Free CDN for for all assets from wordpress.org Github and NPM.
 
 == Changelog ==
 
+= 1.3.7 (unreleased) =
+
+* Improved: Removed trailing newline from package.json. (ai)
+
 = 2025-06-12 1.3.6 =
 * New: Add `<link href='https://cdn.jsdelivr.net' crossorigin='anonymous' rel='preconnect' />` to the header to improve performance.
 
