@@ -75,7 +75,7 @@ class Test_WP_Enqueue_Scripts extends WP_UnitTestCase {
 					'arve',
 					plugins_url( 'build/main.js', $arve_php ),
 					array(),
-					'10.6.12',
+					'10.9.4',
 					array(
 						'strategy' => 'async',
 					)
