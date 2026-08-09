@@ -7,7 +7,6 @@
  * Version:           1.3.6
  * Requires at least: 6.5
  * Requires PHP:      8.0
- * Tested up to:      7.0
  * Text Domain:       nextgenthemes-jsdelivr-this
  * Author:            Nicolas Jonas
  * Author URI:        https://nextgenthemes.com/donate
@@ -140,7 +139,7 @@ function register_assets(): void {
 
 	wp_register_script_module(
 		'ngt-jsdelivr-dialog',
-		plugins_url( 'src/dialog.js', __FILE__ ),
+		plugins_url( 'src/dialog.mjs', __FILE__ ),
 		array(),
 		VERSION
 	);

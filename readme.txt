@@ -13,12 +13,11 @@ Free CDN for for all assets from wordpress.org Github and NPM.
 
 ## Changelog
 
-### 1.3.7 (unreleased)
+### 2025-08-11 1.3.7
 
-* Improved: Removed trailing newline from package.json. (ai)
-* Fix: Use the correct text domain for translations.
-* Fix: Declare the real minimum WordPress version (script modules require 6.5).
 * New: Document the jsDelivr external service usage in the readme.
+* Fix: Declare minimum WordPress version (script modules require 6.5).
+* Fix: Use the correct text domain for translations.
 
 ### 2025-06-12 1.3.6
 
@@ -103,7 +102,7 @@ To detect CDN files, the plugin sends a SHA-256 hash of each local asset's conte
 
 The CDN and API are provided by Volentio JSD Limited (jsDelivr). See their [Terms of Use](https://www.jsdelivr.com/terms/terms-of-use) and [Privacy Policy](https://www.jsdelivr.com/terms/privacy-policy).
 
-### Support me
+## Your donation would be appreciated
 
 It took me a lot of time to come up with this plugin and I had many iterations over various different approaches how to do this until I came up with this working solution that also does not need much code. I know the official plugin was abandoned years ago and I looked at complicated bloated code and did not even feel like learning what its doing and never looked at it again and started from scratch.
 
