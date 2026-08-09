@@ -9,6 +9,10 @@ const dialogP = qs( '.ngt-jsdelivr-dialog p' );
 const dialogPre = qs( '.ngt-jsdelivr-dialog pre' );
 const dialogClose = qs( '.ngt-jsdelivr-dialog button' );
 
+if ( ! adminBarLink || ! dialog || ! dialogClose || ! dialogPre ) {
+	return;
+}
+
 function appendURL( url ) {
 	const newText = d.createTextNode( url.replace( 'https://', '' ) + '\n' );
 	dialogPre.appendChild( newText );
@@ -42,11 +46,17 @@ function appendImportMapURLs() {
 appendImportMapURLs();
 
 scripts.forEach( ( el ) => {
-	appendURL( el.getAttribute( 'src' ) );
+	const src = el.getAttribute( 'src' );
+	if ( src ) {
+		appendURL( src );
+	}
 } );
 
 styles.forEach( ( el ) => {
-	appendURL( el.getAttribute( 'href' ) );
+	const href = el.getAttribute( 'href' );
+	if ( href ) {
+		appendURL( href );
+	}
 } );
 
 adminBarLink.removeAttribute( 'href' );

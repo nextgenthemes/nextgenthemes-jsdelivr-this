@@ -38,7 +38,7 @@ function remote_get_json_cached( string $url, array $args = array(), string $jso
 			'json-decode-error',
 			sprintf(
 				// Translators: %1$s URL, %2$s json_decode error
-				esc_html__( 'Remote get url: %1$s json_decode error: %2$s.', 'advanced-responsive-video-embedder' ),
+				esc_html__( 'Remote get url: %1$s json_decode error: %2$s.', 'nextgenthemes-jsdelivr-this' ),
 				esc_html( $url ),
 				esc_html( $exception->getMessage() )
 			),
@@ -53,7 +53,7 @@ function remote_get_json_cached( string $url, array $args = array(), string $jso
 				sprintf(
 					wp_kses(
 						// Translators: 1 URL 2 JSON value
-						__( 'url: %1$s JSON value <code>%2$s</code> does not exist or is empty.', 'advanced-responsive-video-embedder' ),
+						__( 'url: %1$s JSON value <code>%2$s</code> does not exist or is empty.', 'nextgenthemes-jsdelivr-this' ),
 						array( 'code' => array() ),
 						array( 'https' )
 					),
@@ -111,7 +111,7 @@ function remote_get_body( string $url, array $args = array() ) {
 			$response_code,
 			sprintf(
 				// Translators: 1 URL 2 HTTP response code.
-				esc_html__( 'url: %1$s Status code 200 expected but was %2$d.', 'advanced-responsive-video-embedder' ),
+				esc_html__( 'url: %1$s Status code 200 expected but was %2$d.', 'nextgenthemes-jsdelivr-this' ),
 				esc_html( $url ),
 				$response_code
 			),
@@ -124,7 +124,7 @@ function remote_get_body( string $url, array $args = array() ) {
 			'empty-body',
 			sprintf(
 				// Translators: URL.
-				esc_html__( 'Remote get url: %s Empty Body.', 'advanced-responsive-video-embedder' ),
+				esc_html__( 'Remote get url: %s Empty Body.', 'nextgenthemes-jsdelivr-this' ),
 				esc_html( $url )
 			),
 			compact( 'url', 'response_code', 'response' )
@@ -155,7 +155,7 @@ function remote_get_head( string $url, array $args = array() ) {
 			$response_code,
 			sprintf(
 				// Translators: 1 URL 2 HTTP response code.
-				__( 'url: %1$s Status code 200 expected but was %2$s.', 'advanced-responsive-video-embedder' ),
+				__( 'url: %1$s Status code 200 expected but was %2$s.', 'nextgenthemes-jsdelivr-this' ),
 				$url,
 				$response_code
 			),
@@ -231,7 +231,7 @@ function _remote_get_cached( string $url, array $args, int $time, string $type )
 				$msg .= '<br>' . sprintf(
 					wp_kses(
 						// Translators: 1 Time in seconds, 2 Transient name.
-						__( 'Error triggerd on %1$s and is cached for %2$d seconds. If you delete the transient <code>%3$s</code> the remote call will be made again.', 'advanced-responsive-video-embedder' ),
+						__( 'Error triggerd on %1$s and is cached for %2$d seconds. If you delete the transient <code>%3$s</code> the remote call will be made again.', 'nextgenthemes-jsdelivr-this' ),
 						array( 'code' => [] ),
 						array( 'https' )
 					),

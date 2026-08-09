@@ -5,7 +5,10 @@
  * Plugin URI:        https://nextgenthemes.com
  * Description:       Serves all available assets from free jsDelivr CDN
  * Version:           1.3.6
- * Requres PHP:       7.4
+ * Requires at least: 6.5
+ * Requires PHP:      8.0
+ * Tested up to:      7.0
+ * Text Domain:       nextgenthemes-jsdelivr-this
  * Author:            Nicolas Jonas
  * Author URI:        https://nextgenthemes.com/donate
  * License:           GPL-3.0
@@ -130,14 +133,14 @@ function register_assets(): void {
 
 	wp_register_style(
 		'ngt-jsdelivr-dialog',
-		plugins_url( 'dialog.css', __FILE__ ),
+		plugins_url( 'src/dialog.css', __FILE__ ),
 		array( 'media-views' ),
 		VERSION
 	);
 
 	wp_register_script_module(
 		'ngt-jsdelivr-dialog',
-		plugins_url( 'dialog.js', __FILE__ ),
+		plugins_url( 'src/dialog.js', __FILE__ ),
 		array(),
 		VERSION
 	);
