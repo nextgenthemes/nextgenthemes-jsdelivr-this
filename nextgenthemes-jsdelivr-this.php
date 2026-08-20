@@ -165,12 +165,20 @@ function add_item_to_admin_bar( object $admin_bar ): void {
 	);
 }
 
-function arve_links(): string {
+function arve_links( bool $short = true ): string {
+
+	// translators: %1$s: donation URL, %2$s: ARVE Pro URL
+	$short_pattern = __( 'Please consider <a href="%1$s">a small donation</a> or check out <a href="%2$s">ARVE Pro</a>, to level up your video embeds.', 'nextgenthemes-jsdelivr-this' );
+
+	// translators: %1$s: donation URL, %2$s: ARVE Pro URL
+	$long_pattern = __( 'If this plugin is helpful to you, consider <a href="%1$s">a small donation</a> or check out <a href="%2$s">ARVE Pro</a>, my paid plugin to level up your video embeds by just activating the plugin!', 'nextgenthemes-jsdelivr-this' );
+
+	$pattern = $short ? $short_pattern : $long_pattern;
+
 	return wp_kses(
 		sprintf(
-				// translators: %1$s: link, %2$s: link
-			__( 'Level up your video embeds with <a href="%1$s">ARVE</a> or <a href="%2$s">ARVE Pro</a>', 'nextgenthemes-jsdelivr-this' ),
-			esc_url( 'https://wordpress.org/plugins/advanced-responsive-video-embedder/' ),
+			$pattern,
+			esc_url( 'https://nextgenthemes.com/donate/' ),
 			esc_url( 'https://nextgenthemes.com/plugins/arve-pro/' )
 		),
 		array( 'a' => array( 'href' => array() ) )
@@ -196,25 +204,24 @@ function admin_bar_html(): void {
 	<p>
 		<?php
 		esc_html_e(
+			'You found the little invisible button. Good job, I hope you appreciate how I made this as unobtrusive and not distracting as possible.',
+			'nextgenthemes-jsdelivr-this'
+		);
+		?>
+	</p>
+	<p>
+		<?php
+		esc_html_e(
 			'These are the assets loaded from jsDelivr CDN. Do not worry about old WP versions in the URLs, this is simply because the files were not modified. A sha384 hash check is used so you can be 100% sure the files loaded from jsDelivr are the exact same files that would be served from your server.',
 			'nextgenthemes-jsdelivr-this'
 		);
 		?>
 	</p>
-	<pre></pre>
 	<p>
-		<?php
-		echo wp_kses(
-			sprintf(
-				// translators: %1$s: link, %2$s: link
-				__( 'Level up your video embeds with <a href="%1$s">ARVE</a> or <a href="%2$s">ARVE Pro</a>', 'nextgenthemes-jsdelivr-this' ),
-				esc_url( 'https://wordpress.org/plugins/advanced-responsive-video-embedder/' ),
-				esc_url( 'https://nextgenthemes.com/plugins/arve-pro/' )
-			),
-			array( 'a' => array( 'href' => array() ) )
-		);
-		?>
+		<?php echo arve_links( false ); ?>
 	</p>
+
+	<pre></pre>
 </dialog>
 	<?php
 }
