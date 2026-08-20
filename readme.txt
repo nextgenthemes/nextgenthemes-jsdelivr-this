@@ -5,13 +5,20 @@ Donate link: https://nextgenthemes.com/donate
 Requires at least: 6.5
 Requires PHP: 8.0
 Tested up to: 7.0
-Stable tag: 1.3.7
+Stable tag: 1.3.8
 License: GPL 3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
 Free CDN for for all assets from wordpress.org Github and NPM.
 
 ## Changelog
+
+### 2026-08-20 1.3.8
+
+* Improved: Refactor dialog JS — wrap init logic in init() function, simplify null guards.
+* Improved: Dialog CSS — adjust width, center text, style backdrop.
+* Improved: Update donation links and dialog content, extract arve_links() with short/long variants.
+* Improved: Readme — fix tags, date, changelog wording, add security section.
 
 ### 2026-08-11 1.3.7
 

@@ -4,7 +4,7 @@
  * Plugin Name:       NextGenThemes jsDelivr CDN
  * Plugin URI:        https://nextgenthemes.com
  * Description:       Serves all available assets from free jsDelivr CDN
- * Version:           1.3.7
+ * Version:           1.3.8
  * Requires at least: 6.5
  * Requires PHP:      8.0
  * Text Domain:       nextgenthemes-jsdelivr-this
