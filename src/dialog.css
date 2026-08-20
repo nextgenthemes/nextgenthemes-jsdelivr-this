@@ -10,8 +10,8 @@
 
 .ngt-jsdelivr-dialog {
 	--dialog-padding: 1.2rem;
-	width: 100dvw;
-	max-width: 50rem;
+	min-width: fit-content;
+	max-width: 98dvw;
 	padding: 0 var(--dialog-padding);
 	font-size: 1rem;
 
@@ -20,11 +20,19 @@
 	box-shadow: 0 0 10px rgba(0, 0, 0, .2);
 
 	&::backdrop {
-		/* Style the backdrop */
 		background-color: rgba(0, 0, 0, .9);
 	}
 
+	>h3,
+	>p {
+		display: block;
+		margin-left: auto;
+		margin-right: auto;
+		max-width: 750px;
+	}
+
 	pre {
+		/* min-width: fit-content; */
 		overflow-x: auto;
 		font-size: 14px;
 	}
