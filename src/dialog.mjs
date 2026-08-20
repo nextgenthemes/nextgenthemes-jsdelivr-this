@@ -6,40 +6,30 @@ const styles = qsa( 'link[href^="https://cdn.jsdelivr.net"]' );
 const scripts = qsa( 'script[src^="https://cdn.jsdelivr.net"]' );
 
 /** @type {HTMLDialogElement | null} */
-const _dialog = qs( '.ngt-jsdelivr-dialog' );
+const dialog = qs( '.ngt-jsdelivr-dialog' );
 
 const dialogP = qs( '.ngt-jsdelivr-dialog p' );
 
 /** @type {HTMLPreElement | null} */
-const _dialogPre = qs( '.ngt-jsdelivr-dialog pre' );
+const dialogPre = qs( '.ngt-jsdelivr-dialog pre' );
 
 const dialogClose = qs( '.ngt-jsdelivr-dialog button' );
-
-if ( ! adminBarLink || ! _dialog || ! dialogClose || ! _dialogPre ) {
-	// Top-level `return` is valid in an ES module but TypeScript's parser
-	// rejects it in checked .mjs files (TS1108). Self-checking suppression:
-	// if TS ever supports it, this flags as unused and can be removed.
-	// @ts-expect-error
-	return;
-}
-
-// Re-bind the narrowed, non-null refs so the types carry into the closures
-// below (TS control-flow narrowing does not propagate into `function`
-// declarations or event callbacks).
-/** @type {HTMLDialogElement} */
-const dialog = _dialog;
-/** @type {HTMLPreElement} */
-const dialogPre = _dialogPre;
 
 /**
  * @param {string} url
  */
 function appendURL( url ) {
+
+	if ( ! dialogPre ) {
+		return;
+	}
+
 	const newText = d.createTextNode( url.replace( 'https://', '' ) + '\n' );
 	dialogPre.appendChild( newText );
 }
 
 function appendImportMapURLs() {
+
 	const importMapElement = d.getElementById( 'wp-importmap' );
 	if ( ! importMapElement ) {
 		return;
@@ -64,27 +54,36 @@ function appendImportMapURLs() {
 	}
 }
 
-appendImportMapURLs();
+function init() {
 
-scripts.forEach( ( el ) => {
-	const src = el.getAttribute( 'src' );
-	if ( src ) {
-		appendURL( src );
+	if ( ! adminBarLink || ! dialog || ! dialogClose || ! dialogPre ) {
+		return;
 	}
-} );
 
-styles.forEach( ( el ) => {
-	const href = el.getAttribute( 'href' );
-	if ( href ) {
-		appendURL( href );
-	}
-} );
+	appendImportMapURLs();
 
-adminBarLink.removeAttribute( 'href' );
-adminBarLink.setAttribute( 'type', 'button' );
-adminBarLink.addEventListener( 'click', () => {
-	dialog.showModal();
-} );
-dialogClose.addEventListener( 'click', () => {
-	dialog.close();
-} );
+	scripts.forEach( ( el ) => {
+		const src = el.getAttribute( 'src' );
+		if ( src ) {
+			appendURL( src );
+		}
+	} );
+
+	styles.forEach( ( el ) => {
+		const href = el.getAttribute( 'href' );
+		if ( href ) {
+			appendURL( href );
+		}
+	} );
+
+	adminBarLink.removeAttribute( 'href' );
+	adminBarLink.setAttribute( 'type', 'button' );
+	adminBarLink.addEventListener( 'click', () => {
+		dialog.showModal();
+	} );
+	dialogClose.addEventListener( 'click', () => {
+		dialog.close();
+	} );
+} 
+
+init();
