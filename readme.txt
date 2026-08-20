@@ -1,6 +1,6 @@
 === NextGenThemes jsDelivr CDN ===
 Contributors: nico23
-Tags: CDN, JS, JavaScript, jsdelivr, nextgenthemes
+Tags: cdnjs, CDN, caching, performance, jsdelivr
 Donate link: https://nextgenthemes.com/donate
 Requires at least: 6.5
 Requires PHP: 8.0
@@ -13,7 +13,7 @@ Free CDN for for all assets from wordpress.org Github and NPM.
 
 ## Changelog
 
-### 2025-08-11 1.3.7
+### 2026-08-11 1.3.7
 
 * New: Document the jsDelivr external service usage in the readme.
 * Fix: Declare minimum WordPress version (script modules require 6.5).
@@ -66,17 +66,17 @@ Free CDN for for all assets from wordpress.org Github and NPM.
 
 ### 2024-05-14 1.1.0
 
-* Modernized the code.
+* Improved: Modernized the code.
 
 ### 2019-09-07 1.0.0
 
-* Run only once per page-load.
-* Better function names and some useful comments.
-* Send this plugins url as user-agent to jsDelivr knows how it's used. (They asked for this). This also means more privacy as the `wp_remote_get` referrer by default would send your site URL (I really do not like that)
+* Improved: Run only once per page-load.
+* Improved: Better function names and some useful comments.
+* Improved: Send this plugins url as user-agent to jsDelivr knows how it's used. (They asked for this). This also means more privacy as the `wp_remote_get` referrer by default would send your site URL (I really do not like that)
 
 ### 2019-08-31 0.9.4
 
-* Coding standards, some minor things.
+* Improved: Coding standards, some minor things.
 
 ### 2018-09-23 0.9.2
 
@@ -84,7 +84,7 @@ Free CDN for for all assets from wordpress.org Github and NPM.
 
 ### 2018-09-01 0.9.1
 
-* Release
+* First release
 
 ## Description
 
@@ -92,11 +92,15 @@ It replaces all assets with versions available on jsDelivr. No options, nothing 
 
 The code needs to be openly hosted on NPM, Github or wordpress.org.
 
-This plugin adds a little a invisible button on the admin bar on the top right, left of "Howdy, Name". You can click that and see the assets loaded from jsDelivr.
+This plugin adds a little a invisible button in the admin bar on the top right, left of "Howdy, {Name}". It turns dark red on hover. You can click that and see the assets loaded from jsDelivr. I hope you appreciate how I made it so its not annoying or distracting.
+
+### Security
+
+The plugin serves your assets securely. It takes two hashes of your assets (and caches them). One sha256 hash for the jsDelivr API to check if the file is hosted there, another sha384 hash that is put on the `integrity` attribute of every asset to make 100% sure that the exact same file you have on your server is the served by the CDN! In case this would ever not be the case the files gets rejected client side.
 
 ## External services
 
-This plugin serves JavaScript and CSS assets from the jsDelivr CDN (cdn.jsdelivr.net) instead of your own server. It also uses the jsDelivr hash lookup API (data.jsdelivr.com) to find whether a file is available on the CDN.
+This plugin serves JavaScript and CSS assets from the jsDelivr CDN (cdn.jsdelivr.net, no affiliation) instead of your own server. It also uses the jsDelivr hash lookup API (data.jsdelivr.com) to find whether a file is available on the CDN.
 
 To detect CDN files, the plugin sends a SHA-256 hash of each local asset's content to the jsDelivr lookup API. Asset requests to the CDN and the hash lookup are made from your server when a page is loaded; your visitors' browsers then load the assets directly from cdn.jsdelivr.net. jsDelivr may log standard request metadata such as IP addresses and requested URLs (see their policies below).
 
