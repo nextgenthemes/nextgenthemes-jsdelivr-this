@@ -20,7 +20,7 @@ namespace Nextgenthemes\jsDelivrThis;
 
 use WP_HTML_Tag_Processor;
 
-const VERSION = '1.3.7';
+const VERSION = '1.3.8';
 
 add_action( 'after_setup_theme', __NAMESPACE__ . '\after_setup_theme' );
 
