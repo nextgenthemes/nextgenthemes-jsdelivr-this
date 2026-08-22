@@ -1,0 +1,14 @@
+{
+	"name": "nextgenthemes/nextgenthemes-jsdelivr-this",
+	"description": "NextGenThemes jsDelivr CDN",
+	"type": "wordpress-plugin",
+	"license": "GPL-3.0-only",
+	"authors": [
+		{
+			"name": "Nicolas Jonas"
+		}
+	],
+	"require": {
+		"php": ">=7.4"
+	}
+}
