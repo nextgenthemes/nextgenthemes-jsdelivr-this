@@ -204,7 +204,7 @@ function admin_bar_html(): void {
 	<p>
 		<?php
 		esc_html_e(
-			'You found the little invisible button. Good job, I hope you appreciate how I made this as unobtrusive and not distracting as possible.',
+			'You found the little invisible button, good job! I hope you appreciate how I made this as unobtrusive and not distracting as possible.',
 			'nextgenthemes-jsdelivr-this'
 		);
 		?>
@@ -212,7 +212,7 @@ function admin_bar_html(): void {
 	<p>
 		<?php
 		esc_html_e(
-			'These are the assets loaded from jsDelivr CDN. Do not worry about old WP versions in the URLs, this is simply because the files were not modified. A sha384 hash check is used so you can be 100% sure the files loaded from jsDelivr are the exact same files that would be served from your server.',
+			'These are the assets loaded from jsDelivr CDN. A sha384 hash check is used so you can be 100% sure the files loaded from jsDelivr are the exact same files that would be served from your server.',
 			'nextgenthemes-jsdelivr-this'
 		);
 		?>
