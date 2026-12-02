@@ -118,7 +118,7 @@ class Test_WP_Enqueue_Scripts extends WP_UnitTestCase {
 	 */
 	public function test_core_scripts(): void {
 
-		$this->skip_on_wp_pre_release();
+		$this->skip_cdn_detection_tests();
 
 		// Arrange: Register and enqueue a test script
 		add_action(
@@ -147,13 +147,15 @@ class Test_WP_Enqueue_Scripts extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Skip tests that assume a core file is on the CDN when running a
-	 * pre-release WordPress build.
-	 *
-	 * jsDelivr's hash index usually lags behind RC, beta and alpha releases,
-	 * so a missing index entry there says nothing about this plugin.
+	 * Skip tests that assume a core file is on the CDN when that assumption
+	 * cannot be relied on: GitHub Actions runners and pre-release WordPress
+	 * builds, where jsDelivr's hash lookup is not dependable.
 	 */
-	private function skip_on_wp_pre_release(): void {
+	private function skip_cdn_detection_tests(): void {
+
+		if ( getenv( 'GITHUB_ACTIONS' ) ) {
+			$this->markTestSkipped( 'jsDelivr hash lookups are not dependable on GitHub Actions runners.' );
+		}
 
 		$wp_version = (string) $GLOBALS['wp_version'];
 
@@ -187,7 +189,7 @@ class Test_WP_Enqueue_Scripts extends WP_UnitTestCase {
 	 */
 	public function test_core_script_module(): void {
 
-		$this->skip_on_wp_pre_release();
+		$this->skip_cdn_detection_tests();
 
 		remove_action( 'wp_footer', 'the_block_template_skip_link' );
 		remove_action( 'wp_head', 'print_emoji_styles' );
