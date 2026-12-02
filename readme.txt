@@ -13,6 +13,10 @@ Free CDN for for all assets from wordpress.org Github and NPM.
 
 ## Changelog
 
+### 2026-12-02 1.3.9
+
+* Fix: Stop rewriting WordPress core assets to hardcoded `gh/WordPress/WordPress` CDN URLs. Core files now go through the jsDelivr hash lookup again, so only files that actually exist on the CDN are rewritten.
+
 ### 2026-08-20 1.3.8
 
 * Improved: Refactor dialog JS — wrap init logic in init() function, simplify null guards.

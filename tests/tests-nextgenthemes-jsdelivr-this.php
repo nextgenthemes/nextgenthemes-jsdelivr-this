@@ -3,7 +3,6 @@
 declare(strict_types = 1);
 
 use function Nextgenthemes\jsDelivrThis\filter_script_attributes;
-use function Nextgenthemes\jsDelivrThis\detect_wp_asset;
 
 class Test_WP_Enqueue_Scripts extends WP_UnitTestCase {
 
@@ -253,28 +252,26 @@ class Test_WP_Enqueue_Scripts extends WP_UnitTestCase {
 			$this->fail( $e->getMessage() );
 		}
 
-		global $wp_version;
-
 		$this->assertArrayHasKey( 'imports', $decoded, 'Import map should have imports array.' );
 		$this->assertArrayHasKey( 'integrity', $decoded, 'Import map should have integrity array.' );
-		$this->assertEquals(
-			'https://cdn.jsdelivr.net/gh/WordPress/WordPress@' . $wp_version . '/wp-includes/js/dist/script-modules/interactivity/index.min.js',
-			$decoded['imports']['@wordpress/interactivity'],
+		$this->assertArrayHasKey( '@wordpress/interactivity', $decoded['imports'], 'Import map should have @wordpress/interactivity.' );
+
+		$interactivity_src = $decoded['imports']['@wordpress/interactivity'];
+		$this->assertStringStartsWith(
+			'https://cdn.jsdelivr.net',
+			$interactivity_src,
 			'interactivity src is CDN.'
 		);
 		$this->assertArrayHasKey(
-			'https://cdn.jsdelivr.net/gh/WordPress/WordPress@' . $wp_version . '/wp-includes/js/dist/script-modules/interactivity/index.min.js',
+			$interactivity_src,
 			$decoded['integrity'],
 			'interactivity src not in integrity.'
 		);
-
-		// On the frontend but (no longer?) in unit test?
-
-		// $this->assertMatchesRegularExpression(
-		//  '~<link crossorigin="anonymous" integrity="sha384-[^"]*" rel="modulepreload" href="https://cdn\.jsdelivr\.net/gh/WordPress/WordPress@[^/]+/wp-includes/js/dist/script-modules/interactivity/index\.min\.js" id="@wordpress/interactivity-js-modulepreload">~',
-		//  $head_html,
-		//  'Footer HTML should contain the modulepreload link for interactivity script.'
-		// );
+		$this->assertStringStartsWith(
+			'sha384-',
+			$decoded['integrity'][ $interactivity_src ],
+			'interactivity integrity should start with sha384-.'
+		);
 	}
 
 	/**

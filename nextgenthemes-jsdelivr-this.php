@@ -235,7 +235,6 @@ function admin_bar_html(): void {
 function filter_script_attributes( array $attributes ): array {
 
 	$detection_methods = [
-		fn() => detect_wp_asset( $attributes['src'] ),
 		fn() => detect_by_hash( $attributes['src'] ),
 		fn() => detect_plugin_asset( $attributes['src'], 'js' ),
 	];
@@ -269,7 +268,6 @@ function filter_link_tags( string $html ): string {
 		}
 
 		$detection_methods = [
-			fn() => detect_wp_asset( $href ),
 			fn() => detect_by_hash( $href ),
 			fn() => detect_plugin_asset( $href, 'css' ),
 		];
@@ -394,109 +392,6 @@ function integrity_for_src( string $src ): ?string {
 	}
 
 	return null;
-}
-
-/**
- * Assert that the current WordPress installation is a stable release.
- *
- * @return string|null Stable WordPress version. Null for beta... versions.
- */
-function get_stable_wp_version(): ?string {
-
-	if ( str_contains_any(
-		$GLOBALS['wp_version'],
-		[
-			'beta',
-			'alpha',
-			'rc',
-			'dev',
-		]
-	) ) {
-		return null;
-	}
-
-	// No pre‑release strings found – the version is stable.
-	return $GLOBALS['wp_version'];
-}
-
-/**
- * Return the part of a URL that comes after the “/wp‑includes/” segment.
- *
- * @param string $url  Full URL (may contain query string or fragment).
- *
- * @return string|null Empty string if the segment is not present,
- *                otherwise the path that follows the segment.
- */
-function get_wp_asset_path( string $url ): ?string {
-	// Remove query string and fragment – we only care about the path.
-	$clean = strtok( $url, '?#' );
-
-	$pos_includes = strpos( $clean, '/wp-includes/' );
-
-	if ( false !== $pos_includes ) {
-		return substr( $clean, $pos_includes );
-	}
-
-	$pos_admin = strpos( $clean, '/wp-admin/' );
-
-	if ( false !== $pos_admin ) {
-		return substr( $clean, $pos_admin );
-	}
-
-	return null;
-}
-
-/**
- * Detects if file can be served from CDN
- *
- * Given a <link href="..."> or <script src="..."> it detects CDN files
- *
- * @param string $src The src to detect.
- *
- * @return array{src: string, integrity: string}|array{}
- */
-function detect_wp_asset( string $src ): array {
-
-	if ( str_starts_with( $src, 'https://cdn.jsdelivr.net' ) ||
-		! str_contains_any( $src, [ '/wp-includes/', '/wp-admin/' ] )
-	) {
-		return array();
-	}
-
-	$wp_version = get_stable_wp_version();
-
-	if ( ! $wp_version ) {
-		return array();
-	}
-
-	$wp_asset_path = get_wp_asset_path( $src );
-
-	if ( ! $wp_asset_path ) {
-		return array();
-	}
-
-	# https://cdn.jsdelivr.net/gh/WordPress/WordPress@6.8.2/wp-includes/js/dist/script-modules/interactivity/debug.js
-
-	$cdn_file       = 'https://cdn.jsdelivr.net/gh/WordPress/WordPress@' . $wp_version . $wp_asset_path;
-	$transient_name = shorten_transient_name( 'ngt-jsd_' . $cdn_file );
-	$data           = get_transient( $transient_name );
-
-	if ( false === $data ) {
-
-		$data            = new \stdClass();
-		$data->integrity = integrity_for_src( $src );
-
-		set_transient( $transient_name, $data, YEAR_IN_SECONDS );
-	}
-
-	if ( ! empty( $data->integrity ) ) {
-		return [
-			'src'        => $cdn_file,
-			'integrity'  => $data->integrity,
-		];
-	}
-
-	return array();
 }
 
 function get_jsdelivr_hash_api_data( string $file_path, string $src ): ?object {
@@ -770,19 +665,5 @@ function call_limit(): bool {
 
 	--$limit;
 
-	return false;
-}
-
-/**
- * Return true if any needle is present in the haystack.
- *
- * @param string[] $needles
- */
-function str_contains_any( string $haystack, array $needles ): bool {
-	foreach ( $needles as $needle ) {
-		if ( '' !== $needle && str_contains( $haystack, $needle ) ) {
-			return true;
-		}
-	}
 	return false;
 }
