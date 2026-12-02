@@ -16,6 +16,7 @@ Free CDN for for all assets from wordpress.org Github and NPM.
 ### 2026-12-02 1.3.9
 
 * Fix: Stop rewriting WordPress core assets to hardcoded `gh/WordPress/WordPress` CDN URLs. Core files now go through the jsDelivr hash lookup again, so only files that actually exist on the CDN are rewritten.
+* Improved: Skip the CDN detection tests on WordPress pre-release builds (RC, beta, alpha), jsDelivr does not index their core files reliably yet.
 
 ### 2026-08-20 1.3.8
 

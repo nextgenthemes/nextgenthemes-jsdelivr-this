@@ -118,6 +118,8 @@ class Test_WP_Enqueue_Scripts extends WP_UnitTestCase {
 	 */
 	public function test_core_scripts(): void {
 
+		$this->skip_on_wp_pre_release();
+
 		// Arrange: Register and enqueue a test script
 		add_action(
 			'wp_enqueue_scripts',
@@ -145,6 +147,22 @@ class Test_WP_Enqueue_Scripts extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Skip tests that assume a core file is on the CDN when running a
+	 * pre-release WordPress build.
+	 *
+	 * jsDelivr's hash index usually lags behind RC, beta and alpha releases,
+	 * so a missing index entry there says nothing about this plugin.
+	 */
+	private function skip_on_wp_pre_release(): void {
+
+		$wp_version = (string) $GLOBALS['wp_version'];
+
+		if ( preg_match( '/alpha|beta|rc|dev/i', $wp_version ) ) {
+			$this->markTestSkipped( "WordPress $wp_version is a pre-release, its core files are not reliably indexed by jsDelivr." );
+		}
+	}
+
+	/**
 	 * Verify that a script has the expected attributes.
 	 *
 	 * @param array<string,string> $attr Script attributes.
@@ -168,6 +186,8 @@ class Test_WP_Enqueue_Scripts extends WP_UnitTestCase {
 	 * file to a different tag or repository.
 	 */
 	public function test_core_script_module(): void {
+
+		$this->skip_on_wp_pre_release();
 
 		remove_action( 'wp_footer', 'the_block_template_skip_link' );
 		remove_action( 'wp_head', 'print_emoji_styles' );
