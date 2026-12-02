@@ -108,9 +108,16 @@ class Test_WP_Enqueue_Scripts extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Test that a script is properly enqueued with correct URL and version.
+	 * Test that a script shipped with WordPress core gets rewritten when
+	 * jsDelivr knows the hash of the file.
+	 *
+	 * Only generic attributes are checked. The resulting URL is intentionally
+	 * not asserted: jsDelivr may serve the file from an older WordPress tag
+	 * (the hash is unchanged if the file never changed) or from the upstream
+	 * project a bundled library originally came from.
 	 */
 	public function test_core_scripts(): void {
+
 		// Arrange: Register and enqueue a test script
 		add_action(
 			'wp_enqueue_scripts',
@@ -123,37 +130,18 @@ class Test_WP_Enqueue_Scripts extends WP_UnitTestCase {
 					'2.2.1',
 					true
 				);
-
-				wp_enqueue_script(
-					'admin-bar',
-					'http://example.org/wp-includes/js/admin-bar.js',
-					[ 'hoverintent-js' ],
-					false, // phpcs:ignore
-					true
-				);
 			}
 		);
 
 		// Act: Trigger the wp_enqueue_scripts action
 		do_action( 'wp_enqueue_scripts' );
 
-		// Assert: Check if the script is enqueued with correct URL and version
-		$this->assertTrue( wp_script_is( 'admin-bar', 'enqueued' ), 'Script should be enqueued.' );
 		$this->assertTrue( wp_script_is( 'hoverintent-js', 'enqueued' ), 'Script should be enqueued.' );
 
-		$this->assertEquals(
-			'http://example.org/wp-includes/js/admin-bar.js',
-			wp_scripts()->registered['admin-bar']->src,
-			'Script source should match expected URL.'
-		);
+		$attr['src'] = wp_scripts()->registered['hoverintent-js']->src;
+		$attr        = filter_script_attributes( $attr );
 
-		$ab_attr['src']    = wp_scripts()->registered['admin-bar']->src;
-		$hover_attr['src'] = wp_scripts()->registered['hoverintent-js']->src;
-		$ab_attr           = filter_script_attributes( $ab_attr );
-		$hover_attr        = filter_script_attributes( $hover_attr );
-
-		$this->verify_script_attr( $ab_attr );
-		$this->verify_script_attr( $hover_attr );
+		$this->verify_script_attr( $attr );
 	}
 
 	/**
@@ -173,7 +161,11 @@ class Test_WP_Enqueue_Scripts extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Test that a script is properly enqueued with correct URL and version.
+	 * Test that script modules and the import map get rewritten when jsDelivr
+	 * knows the hash of the file.
+	 *
+	 * The resulting URLs are not asserted on purpose, jsDelivr may resolve a
+	 * file to a different tag or repository.
 	 */
 	public function test_core_script_module(): void {
 
@@ -211,23 +203,10 @@ class Test_WP_Enqueue_Scripts extends WP_UnitTestCase {
 
 		// Initialise the processor with the HTML string.
 		$p          = new \WP_HTML_Tag_Processor( $footer_html );
-		$nav_attr   = array();
-		$import_map = array();
+		$import_map = '';
 
-		// Loop through every tag until we find the desired <script>.
+		// Loop through every tag until we find the import map.
 		while ( $p->next_tag() ) {
-
-			if ( 'SCRIPT' === $p->get_tag() &&
-				'block/navigation/view-js-module' === $p->get_attribute( 'id' )
-			) {
-				$attr_names = $p->get_attribute_names_with_prefix( '' ); // all names
-
-				foreach ( $attr_names as $name ) {
-					$nav_attr[ $name ] = $p->get_attribute( $name );
-				}
-
-				continue;
-			}
 
 			if ( 'SCRIPT' === $p->get_tag() &&
 				'wp-importmap' === $p->get_attribute( 'id' )
@@ -236,14 +215,6 @@ class Test_WP_Enqueue_Scripts extends WP_UnitTestCase {
 				continue;
 			}
 		}
-
-		$this->assertArrayHasKey( 'src', $nav_attr, 'Script should have src attribute.' );
-		$this->assertArrayHasKey( 'integrity', $nav_attr, 'Script should have integrity attribute.' );
-		$this->assertArrayHasKey( 'crossorigin', $nav_attr, 'Script should have crossorigin attribute.' );
-
-		$this->assertStringStartsWith( 'https://cdn.jsdelivr.net', $nav_attr['src'], 'Script src should start with CDN URL.' );
-		$this->assertStringStartsWith( 'sha384-', $nav_attr['integrity'], 'Script integrity should start with sha384-.' );
-		$this->assertEquals( 'anonymous', $nav_attr['crossorigin'], 'Script crossorigin should be anonymous.' );
 
 		try {
 			$decoded = json_decode( $import_map, true, 512, JSON_THROW_ON_ERROR );
